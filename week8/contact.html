@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Forward Fitness</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site-header">
+  <div class="brand"><h1>Forward Fitness</h1></div>
+  <nav class="desktop-nav">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="classes.html">Classes</a>
+    <a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a><a href="membership.html">Membership</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" aria-label="Open menu">☰</button>
+  <nav class="mobile-menu" aria-hidden="true">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="classes.html">Classes</a>
+    <a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a><a href="membership.html">Membership</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<main class="container">
+  <section class="card fade-in">
+    <h2>Contact</h2>
+    <p>Questions? Send us a message and we will reply within one business day.</p>
+  </section>
+
+  <section class="card fade-in" id="form">
+    <form>
+      <label for="fName">First name</label>
+      <input id="fName" required>
+
+      <label for="lName">Last name</label>
+      <input id="lName" required>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" required>
+
+      <label for="msg">Message</label>
+      <textarea id="msg" rows="4"></textarea>
+
+      <button class="cta" type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer"><p>© 2025 Forward Fitness • Crafted for the web</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

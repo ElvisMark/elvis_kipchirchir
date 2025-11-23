@@ -1,0 +1,84 @@
+:root{
+  --accent: #00f5a0;
+  --accent-2: #6ee7ff;
+  --bg: #0b0f12;
+  --card: rgba(255,255,255,0.06);
+  --muted: #9aa6b2;
+  --light-bg: linear-gradient(180deg,#f6f9fb,#eef4f8);
+  --shadow: 0 12px 30px rgba(2,6,23,0.28);
+}
+
+/* Responsive type */
+html{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;line-height:1.5}
+:root{font-size:16px}
+@media (max-width:600px){:root{font-size:14px}}
+h1{font-size:clamp(1.6rem, 3.0vw, 2.6rem); margin:0;}
+h2{font-size:clamp(1.1rem, 1.8vw, 1.6rem); margin:0 0 .6rem 0}
+h3{font-size:clamp(1rem, 1.4vw, 1.15rem)}
+
+/* Reset */
+*{box-sizing:border-box}
+body{margin:0;background:var(--light-bg);color:#051019;transition:background .35s,color .35s}
+.container{max-width:1150px;margin:4rem auto;padding:0 2rem}
+
+/* Header */
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;position:sticky;top:0;background:rgba(255,255,255,0.68);backdrop-filter:blur(6px);z-index:40;box-shadow:0 6px 18px rgba(8,18,28,0.06)}
+.brand h1{color:var(--accent);letter-spacing:-0.5px}
+.desktop-nav{display:none}
+.desktop-nav a{margin-right:1rem;text-decoration:none;color:inherit;font-weight:700}
+.menu-btn{font-size:1.6rem;background:transparent;border:none;cursor:pointer}
+.mobile-menu{position:absolute;right:2rem;top:70px;background:rgba(255,255,255,0.94);padding:1rem;border-radius:12px;display:none;box-shadow:var(--shadow)}
+
+/* Hero with parallax */
+.hero-peak{position:relative;border-radius:14px;overflow:hidden;margin-bottom:2.5rem;height:420px;display:flex;align-items:center;justify-content:center}
+.hero-peak::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.06));z-index:1}
+.hero-peak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateY(0);transition:transform .8s ease-out}
+.hero-content{position:relative;z-index:2;color:white;text-align:center;padding:2rem}
+.hero-title{font-weight:800;text-shadow:0 10px 40px rgba(2,8,20,0.6)}
+
+/* Card / Glassmorphism */
+.card{background:linear-gradient(135deg, rgba(255,255,255,0.96), rgba(248,250,252,0.96));border-radius:14px;padding:2rem;margin-bottom:2.8rem;box-shadow:var(--shadow);transition:transform .28s}
+.card--glass{background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(8px);color:inherit}
+
+/* Neon accent */
+.accent-line{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2));margin:1rem 0 1.6rem 0;box-shadow:0 6px 30px rgba(0,245,160,0.08)}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:1fr;gap:2rem}
+.trainers{display:grid;grid-template-columns:1fr;gap:1.6rem}
+.trainer{display:flex;gap:1rem;align-items:center}
+.trainer img{width:140px;height:140px;object-fit:cover;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.28)}
+
+/* Pricing */
+.pricing-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+.plan{padding:1.6rem;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--shadow)}
+.plan .price{font-size:1.9rem;color:var(--accent);font-weight:900}
+
+/* Forms */
+input,select,textarea{width:100%;padding:.8rem;border-radius:10px;border:1px solid #dfeaf0;margin-top:.6rem;font-size:1rem}
+button.cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#012;padding:.9rem 1.2rem;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 30px rgba(0,245,160,0.08)}
+
+/* Footer */
+.site-footer{padding:2.5rem 1rem;text-align:center;color:#5a6b76;margin-top:3.5rem}
+
+/* Fade-in animation */
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out, transform .6s ease-out}
+.fade-in.visible{opacity:1;transform:none}
+
+/* Parallax tweak */
+.parallax{transform:translateY(var(--parallax,0px));transition:transform .2s linear}
+
+/* Dark mode */
+body.dark{background:#071018;color:#dff7f0}
+body.dark .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);color:#dff7f0}
+body.dark .hero-content{color:#dff7f0}
+
+/* Desktop */
+@media(min-width:900px){
+  .desktop-nav{display:flex;align-items:center}
+  .menu-btn{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .pricing-grid{grid-template-columns:repeat(3,1fr)}
+  .trainers{grid-template-columns:repeat(3,1fr)}
+  .hero-peak{height:520px}
+}
